@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backtesting Lab | Markowitz vs Black-Litterman</title>
+  <meta name="description" content="Dashboard finance per backtesting out-of-sample: Markowitz, Black-Litterman, benchmark S&P 500, regressioni macro e analisi di rischio." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="#home" class="logo">Backtesting Lab</a>
+      <button class="menu-toggle" aria-label="Apri menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#modello">Modello</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#tabelle">Tabelle</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#github">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Quantitative Finance · Portfolio Optimization · Macro Views</p>
+        <h1>Backtesting Markowitz vs Black-Litterman</h1>
+        <p class="hero-text">
+          Un progetto di ricerca quantitativa che confronta portafogli out-of-sample, regressioni macroeconomiche e benchmark S&amp;P 500 su asset USA diversificati.
+        </p>
+        <div class="hero-actions">
+          <a href="#dashboard" class="btn btn-primary">Vedi dashboard</a>
+          <a href="#workflow" class="btn btn-secondary">Come funziona</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Sintesi progetto">
+        <div class="card-header">
+          <span>Portfolio Engine</span>
+          <span class="status">Python</span>
+        </div>
+        <div class="terminal-box">
+          <p>&gt; Download dati: yfinance + FRED</p>
+          <p>&gt; Rolling window: 5 anni</p>
+          <p>&gt; Strategie: Markowitz / Black-Litterman</p>
+          <p>&gt; Output: grafici PNG + tabelle CSV</p>
+        </div>
+        <div class="stats-grid">
+          <div><small>Asset</small><strong>10</strong></div>
+          <div><small>Periodo</small><strong>2007-2024</strong></div>
+          <div><small>Backtest</small><strong>2012-2024</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="modello" class="section two-columns">
+      <div>
+        <p class="section-label">Il modello</p>
+        <h2>Un motore Python che genera report statici per il sito</h2>
+      </div>
+      <div>
+        <p>
+          GitHub Pages non esegue codice Python come backend tradizionale. Per questo il progetto è strutturato in modo statico: il file <code>engine/backtest_engine.py</code> scarica i dati, calcola le strategie e salva immagini e tabelle nella cartella <code>outputs/</code>.
+        </p>
+        <p>
+          Il sito carica automaticamente questi file e li presenta come dashboard finance. Puoi lanciare il motore in locale oppure automatizzarlo con GitHub Actions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">Universo investibile</p>
+      <h2>Asset e variabili macro</h2>
+      <div class="feature-grid">
+        <article class="feature-card"><h3>Azioni USA</h3><p>MSFT, JPM, JNJ, AMZN, WMT, XOM, CAT, NEE, FCX, GOOGL.</p></article>
+        <article class="feature-card"><h3>Macro views</h3><p>FEDFUNDS, UNRATE, VIX e CHF/USD come fattori per regressioni predittive.</p></article>
+        <article class="feature-card"><h3>Strategie</h3><p>Markowitz minimum volatility e Black-Litterman con prior risk parity sintetico.</p></article>
+        <article class="feature-card"><h3>Benchmark</h3><p>Confronto diretto con SPY come proxy S&amp;P 500.</p></article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section">
+      <p class="section-label">Dashboard</p>
+      <h2>Grafici generati dal motore Python</h2>
+      <p class="section-intro">
+        Le immagini sotto vengono lette dalla cartella <code>outputs/</code>. Se non appaiono, esegui prima <code>python engine/backtest_engine.py</code>.
+      </p>
+
+      <div class="chart-grid">
+        <article class="chart-card featured-chart">
+          <div class="chart-card-header">
+            <h3>Equity Curve Comparison</h3>
+            <a href="outputs/equity_curve_comparison.png" target="_blank" rel="noopener">Apri immagine</a>
+          </div>
+          <img src="outputs/equity_curve_comparison.png" alt="Confronto equity curve Black-Litterman, Markowitz e S&P 500" onerror="this.closest('.chart-card').classList.add('missing-output')" />
+          <p class="missing-message">Grafico non ancora generato.</p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-header">
+            <h3>Markowitz Out-of-Sample</h3>
+            <a href="outputs/equity_curve_markowitz.png" target="_blank" rel="noopener">Apri immagine</a>
+          </div>
+          <img src="outputs/equity_curve_markowitz.png" alt="Equity curve Markowitz out-of-sample" onerror="this.closest('.chart-card').classList.add('missing-output')" />
+          <p class="missing-message">Grafico non ancora generato.</p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-header">
+            <h3>Black-Litterman Out-of-Sample</h3>
+            <a href="outputs/equity_curve_black_litterman.png" target="_blank" rel="noopener">Apri immagine</a>
+          </div>
+          <img src="outputs/equity_curve_black_litterman.png" alt="Equity curve Black-Litterman out-of-sample" onerror="this.closest('.chart-card').classList.add('missing-output')" />
+          <p class="missing-message">Grafico non ancora generato.</p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-header">
+            <h3>R² medio per anno</h3>
+            <a href="outputs/r2_by_year.png" target="_blank" rel="noopener">Apri immagine</a>
+          </div>
+          <img src="outputs/r2_by_year.png" alt="R quadro medio per anno delle regressioni" onerror="this.closest('.chart-card').classList.add('missing-output')" />
+          <p class="missing-message">Grafico non ancora generato.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tabelle" class="section metrics-section">
+      <p class="section-label">Tabelle</p>
+      <h2>Output tabellari</h2>
+      <div class="table-actions">
+        <a class="btn btn-secondary" href="outputs/summary_metrics.csv" download>Scarica metriche</a>
+        <a class="btn btn-secondary" href="outputs/event_analysis.csv" download>Scarica scenari crisi</a>
+        <a class="btn btn-secondary" href="outputs/prediction_errors.csv" download>Scarica errori previsione</a>
+      </div>
+      <div class="metrics-table-wrapper">
+        <table class="metrics-table" id="summary-table">
+          <thead><tr><th>Portfolio</th><th>Return</th><th>Volatility</th><th>Sharpe</th><th>Max Drawdown</th></tr></thead>
+          <tbody><tr><td colspan="5">Esegui il motore Python per generare <code>outputs/summary_metrics.csv</code>.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="workflow" class="section workflow-section">
+      <p class="section-label">Workflow</p>
+      <h2>Come pubblicarlo online</h2>
+      <div class="steps-grid">
+        <article><span>01</span><h3>Esegui il motore</h3><p><code>pip install -r requirements.txt</code><br><code>python engine/backtest_engine.py</code></p></article>
+        <article><span>02</span><h3>Controlla outputs</h3><p>Verifica che in <code>outputs/</code> siano presenti PNG e CSV generati dal backtest.</p></article>
+        <article><span>03</span><h3>Carica su GitHub</h3><p>Fai commit di HTML, CSS, JS, motore Python e output statici.</p></article>
+        <article><span>04</span><h3>Attiva Pages</h3><p>Da Settings → Pages scegli il branch principale e la root del repository.</p></article>
+      </div>
+    </section>
+
+    <section id="github" class="section cta-section">
+      <p class="section-label">Repository</p>
+      <h2>Pronto per GitHub Pages + GitHub Actions</h2>
+      <p>
+        La cartella include anche una workflow GitHub Actions opzionale per rieseguire il motore Python e aggiornare automaticamente i file in <code>outputs/</code>.
+      </p>
+      <a class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener noreferrer">Apri GitHub</a>
+    </section>
+  </main>
+
+  <footer class="footer"><p>© 2026 Backtesting Lab · Markowitz vs Black-Litterman</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
